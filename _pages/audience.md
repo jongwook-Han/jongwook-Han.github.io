@@ -2,8 +2,9 @@
 layout: page
 title: audience
 permalink: /audience/
-description: Private audience analytics for the site owner.
+description: Open the login-protected Google Analytics dashboard.
 sitemap: false
+analytics: false
 _styles: |
   .audience-shell {
     padding: 1.35rem;
@@ -18,14 +19,6 @@ _styles: |
     color: var(--global-text-color-light);
   }
 
-  .audience-frame {
-    width: 100%;
-    min-height: 78vh;
-    border: 0;
-    border-radius: 1rem;
-    background: var(--global-bg-color);
-  }
-
   .audience-steps {
     margin-bottom: 0;
     padding-left: 1.2rem;
@@ -35,29 +28,26 @@ _styles: |
     margin-top: 0.55rem;
   }
 ---
-{% if site.enable_pirsch_analytics and site.pirsch_analytics %}
+{% if site.enable_google_analytics and site.google_analytics != blank %}
   <div class="audience-shell">
     <p class="audience-note">
-      This page is intentionally not linked in the main navigation. Open it only when you want to check private audience analytics.
+      View countries, cities, traffic sources, and popular pages in Google Analytics.
+      Sign in with the Google account that owns this site's Analytics property to view its statistics.
     </p>
-    <iframe
-      class="audience-frame"
-      src="{{ site.pirsch_dashboard_url }}"
-      loading="lazy"
-      referrerpolicy="strict-origin-when-cross-origin"
-      title="Audience analytics dashboard"
-    ></iframe>
+    <a class="btn btn-primary" href="{{ site.google_analytics_dashboard_url | escape }}" target="_blank" rel="noopener noreferrer">
+      Open Google Analytics
+    </a>
   </div>
 {% else %}
   <div class="audience-shell">
     <p class="audience-note">
-      The analytics page is ready, but tracking is not active yet.
+      Google Analytics is ready to connect, but tracking is not active yet.
     </p>
     <ol class="audience-steps">
-      <li>Create a Pirsch site for <code>jongwook-han.github.io</code>.</li>
-      <li>Paste the Pirsch identification code into <code>pirsch_analytics</code> in <code>_config.yml</code>.</li>
-      <li>Keep <code>pirsch_dashboard_url</code> as <code>https://dashboard.pirsch.io/</code> for a login-protected view, or replace it with a Pirsch access-link embed URL if you want an embedded public dashboard.</li>
-      <li>After the next deploy, open <code>/audience/</code> in a separate tab to inspect countries, cities, referrers, and other traffic stats.</li>
+      <li>Sign in at <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">Google Analytics</a> and create a GA4 property.</li>
+      <li>Add a Web data stream for <code>https://jongwook-han.github.io</code>.</li>
+      <li>Copy the measurement ID starting with <code>G-</code> into <code>google_analytics</code> in <code>_config.yml</code> and keep <code>enable_google_analytics</code> enabled.</li>
+      <li>Deploy the site, visit a public page, and check the Realtime report in Google Analytics.</li>
     </ol>
   </div>
 {% endif %}

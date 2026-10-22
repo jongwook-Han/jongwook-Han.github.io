@@ -71,9 +71,10 @@ og_image: # The site-wide (default for all links) Open Graph preview image
 # Analytics and search engine verification
 # -----------------------------------------------------------------------------
 
-# For Google Analytics, see https://support.google.com/analytics/answer/10447272?hl=en&ref_topic=14088998&sjid=5129943941510317771-SA#zippy=%2Cgoogle-sites
-# and follow the instructions for Google Sites. You will need to create a Google Analytics property and copy the Google tag ID.
-google_analytics: # your Google Analytics measurement ID (format: G-XXXXXXXXXX)
+# Create a GA4 web data stream for https://jongwook-han.github.io and copy its measurement ID.
+# Tracking runs only in production and only after a measurement ID is configured.
+google_analytics: G-90CLG9BG9X
+google_analytics_dashboard_url: https://analytics.google.com/analytics/web/#/p560130312/reports/intelligenthome
 cronitor_analytics: # cronitor RUM analytics site ID (format: XXXXXXXXX)
 pirsch_analytics: uajr8hjjPlfzkUiWFfHTKyVhNsnA9WWF # your Pirsch analytics site ID (length 32 characters)
 pirsch_dashboard_url: https://dashboard.pirsch.io/
@@ -376,9 +377,9 @@ lazy_loading_images: true # enables lazy loading of images (recommended)
 # Optional Features
 # -----------------------------------------------------------------------------
 
-enable_google_analytics: false # enables google analytics
+enable_google_analytics: true # enables Google Analytics when a measurement ID is configured
 enable_cronitor_analytics: false # enables cronitor RUM analytics
-enable_pirsch_analytics: true # enables Pirsch analytics when pirsch_analytics is configured (https://pirsch.io/)
+enable_pirsch_analytics: false # enables Pirsch analytics when pirsch_analytics is configured (https://pirsch.io/)
 enable_openpanel_analytics: false # enables Openpanel analytics (https://openpanel.dev/)
 enable_google_verification: false # enables google site verification
 enable_bing_verification: false # enables bing site verification
